@@ -88,7 +88,7 @@ function tick(){$('timer').textContent=fmt(Math.floor((Date.now()-start)/1000))}
 function build(){
   questions=shuffle(DATA.map(q=>{
     const opts=shuffle(q.o.map((t,i)=>({t,ok:i===q.a})));
-    return {q:q.q,t:q.t,opts,done:false,wasOk:null};
+    return {q:q.q,t:q.t,s:q.s||0,opts,done:false,wasOk:null};
   }));
   answered=correct=wrong=0;finished=false;start=Date.now();
   clearInterval(timerId);tick();timerId=setInterval(tick,1000);
